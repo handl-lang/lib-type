@@ -43,68 +43,28 @@
 --- `hnl-tool-typecheck` abstraction (`check_module`); it is
 --- not declared as `op`/`handl` here because it operates at the
 --- inference layer, not the eval-time dispatch layer.
-cap "type.of"
-cap "type.type_of"
-cap "type.typeof"
-cap "type.to_string"
-cap "type.to_number"
-cap "type.to_bool"
-cap "type.identity"
-cap "type.default"
-cap "type.coalesce"
-cap "type.is"
-cap "type.must"
-cap "type.may"
-cap "type.is_nominal"
-cap "type.instanceof"
-cap "type.ty"
-cap "type.Int"
-cap "type.Str"
-cap "type.Bool"
-cap "type.Null"
-cap "type.Float"
-cap "type.Number"
-cap "type.Nat"
-cap "type.Obj"
-cap "type.Array"
-cap "type.Value"
-cap "type.Type"
-cap "type.Grade"
-cap "type.Unit"
-op "type.is_nominal" : Value ~> Bool
-  guarantee: True
-op "type.instanceof" : (Value, Value) ~> Bool
-  guarantee: True
-op "type.ty" : Value ~> Value
-  guarantee: True
-op "type.of" : Value ~> String
-  guarantee: IsString(output)
-op "type.type_of" : Value ~> String
-  guarantee: IsString(output)
-op "type.typeof" : Value ~> String
-  guarantee: IsString(output)
-op "type.to_string" : Value ~> String
-  guarantee: IsString(output)
-op "type.to_number" : Value ~> Number
-  guarantee: True
-op "type.to_bool" : Value ~> Bool
-  guarantee: True
-op "type.identity" : Value ~> Value
-  guarantee: True
-op "type.default" : (Value, Value) ~> Value
-  guarantee: True
-op "type.coalesce" : Value ~> Value
-  guarantee: True
-op "type.is" : (Value, String) ~> Bool
-  guarantee: True
-op "type.must" : (Value, String) ~> Value
-  guarantee: True
-op "type.may" : (Value, String) ~> Bool
-  guarantee: True
-op "type.not" : (Value, String) ~> Bool
-  guarantee: True
-op "type.Unit" : Value ~> Value
-  guarantee: True
+--- P-015: the cap/op decls are now canonical body-less `export name: Sig`
+--- declarations — the contract-only form (the `type.*` callable surface
+--- lives in type-handl/kit-canonical; the nominal ctor exports below are
+--- the eval'd half of this module). `type.Unit` is already covered by the
+--- `export Unit := type.Unit()` nominal below, so it gets no decl here.
+export is_nominal: Value ~> Bool
+export instanceof: (Value, Value) ~> Bool
+export ty: Value ~> Value
+export of: Value ~> String
+export type_of: Value ~> String
+export typeof: Value ~> String
+export to_string: Value ~> String
+export to_number: Value ~> Number
+export to_bool: Value ~> Bool
+export identity: Value ~> Value
+export default: (Value, Value) ~> Value
+export coalesce: Value ~> Value
+export is: (Value, String) ~> Bool
+export must: (Value, String) ~> Value
+export may: (Value, String) ~> Bool
+export not: (Value, String) ~> Bool
+
 --- ## Type values (type-as-values) -- seeded nominals (ADR-0154 sec.1/2)
 ---
 --- Declared types are seeded nominals `{"__sym__": {handle, name,
